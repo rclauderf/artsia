@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Artsia — Inloggen</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #1a1a18; --ink-60: #6b6b66; --ink-10: #ededea;
+  --paper: #f5f4ef; --signal: #1c6b4a; --signal-light: #d4efe3;
+  --radius: 10px; --radius-lg: 18px;
+  --font-logo: 'Nunito', sans-serif; --font-body: 'DM Sans', system-ui, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font-body); background: var(--paper); color: var(--ink); min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; -webkit-font-smoothing: antialiased; }
+.left { background: var(--ink); display: flex; flex-direction: column; justify-content: center; padding: clamp(2rem, 6vw, 5rem); position: relative; overflow: hidden; }
+.left::before { content: ''; position: absolute; top: -100px; right: -100px; width: 400px; height: 400px; border-radius: 50%; background: radial-gradient(circle, rgba(45,138,98,0.2) 0%, transparent 70%); pointer-events: none; }
+.left-logo { display: flex; align-items: center; gap: 10px; margin-bottom: 3rem; }
+.left-logo-text { font-family: var(--font-logo); font-weight: 900; font-size: 1.35rem; color: #f5f4ef; letter-spacing: -0.02em; }
+.left h2 { font-family: var(--font-logo); font-weight: 900; font-size: clamp(1.75rem, 3vw, 2.5rem); color: #f5f4ef; letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 1rem; }
+.left h2 em { font-style: italic; color: #5dd49a; }
+.left p { font-size: 0.9375rem; color: rgba(245,244,239,0.55); line-height: 1.7; max-width: 380px; margin-bottom: 2.5rem; }
+.tee-box { background: rgba(45,138,98,0.15); border: 1px solid rgba(45,138,98,0.3); border-radius: var(--radius); padding: 1rem 1.125rem; display: flex; align-items: flex-start; gap: 0.75rem; max-width: 380px; }
+.tee-box-icon { width: 32px; height: 32px; border-radius: 8px; background: var(--signal); display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: white; }
+.tee-box-icon svg { width: 16px; height: 16px; }
+.tee-box-text { font-size: 0.8125rem; color: rgba(213,239,226,0.8); line-height: 1.55; }
+.tee-box-text strong { display: block; color: #5dd49a; margin-bottom: 0.2rem; font-size: 0.875rem; }
+.right { display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 2rem; }
+.form-card { width: 100%; max-width: 400px; }
+.form-title { font-family: var(--font-logo); font-weight: 900; font-size: 1.625rem; letter-spacing: -0.02em; margin-bottom: 0.375rem; }
+.form-sub { font-size: 0.875rem; color: var(--ink-60); margin-bottom: 2rem; }
+.form-sub a { color: var(--signal); text-decoration: none; }
+.form-sub a:hover { text-decoration: underline; }
+.tabs { display: flex; background: var(--ink-10); border-radius: 999px; padding: 3px; margin-bottom: 1.75rem; }
+.tab { flex: 1; text-align: center; padding: 0.5rem; border-radius: 999px; font-size: 0.875rem; font-weight: 500; cursor: pointer; transition: background 0.2s, color 0.2s; color: var(--ink-60); border: none; background: none; font-family: var(--font-body); }
+.tab.active { background: white; color: var(--ink); box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
+.form-group { margin-bottom: 1rem; }
+.form-label { font-size: 0.8125rem; font-weight: 500; margin-bottom: 0.375rem; display: block; }
+.form-input { width: 100%; padding: 0.75rem 0.875rem; border: 1.5px solid var(--ink-10); border-radius: var(--radius); font-family: var(--font-body); font-size: 0.9rem; color: var(--ink); background: white; outline: none; transition: border-color 0.2s, box-shadow 0.2s; }
+.form-input:focus { border-color: var(--signal); box-shadow: 0 0 0 3px rgba(28,107,74,0.08); }
+.form-extra { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; font-size: 0.8125rem; }
+.form-extra a { color: var(--signal); text-decoration: none; }
+.form-extra a:hover { text-decoration: underline; }
+.check-label { display: flex; align-items: center; gap: 0.5rem; color: var(--ink-60); cursor: pointer; }
+.check-label input { accent-color: var(--signal); }
+.btn-submit { width: 100%; padding: 0.875rem; background: var(--ink); color: white; border: none; border-radius: 999px; font-family: var(--font-body); font-size: 0.9375rem; font-weight: 500; cursor: pointer; transition: background 0.2s, transform 0.15s; margin-bottom: 1rem; }
+.btn-submit:hover { background: var(--signal); transform: translateY(-1px); }
+.divider { display: flex; align-items: center; gap: 0.75rem; margin: 1rem 0; color: var(--ink-60); font-size: 0.8125rem; }
+.divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: var(--ink-10); }
+.btn-chutes { width: 100%; padding: 0.75rem; background: white; color: var(--ink); border: 1.5px solid var(--ink-10); border-radius: 999px; font-family: var(--font-body); font-size: 0.875rem; font-weight: 500; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 0.625rem; transition: border-color 0.2s, box-shadow 0.2s; }
+.btn-chutes:hover { border-color: var(--signal); box-shadow: 0 2px 8px rgba(28,107,74,0.12); }
+.btn-chutes-dot { width: 16px; height: 16px; border-radius: 4px; background: var(--signal); display: flex; align-items: center; justify-content: center; }
+.btn-chutes-dot svg { width: 10px; height: 10px; }
+.register-panel { display: none; }
+.register-panel.show { display: block; }
+.login-panel.hide { display: none; }
+@media (max-width: 700px) { body { grid-template-columns: 1fr; } .left { display: none; } }
+</style>
+</head>
+<body>
+<div class="left">
+  <div class="left-logo">
+    <svg width="26" height="32" viewBox="0 0 30 36" fill="none">
+      <path d="M3 5L15 2L27 5L27 20Q27 31 15 35Q3 31 3 20Z" fill="#2d8a62"/>
+      <rect x="11.5" y="12.5" width="7" height="13" rx="2" fill="white"/>
+      <rect x="8.5" y="15.5" width="13" height="7" rx="2" fill="white"/>
+    </svg>
+    <span class="left-logo-text">Artsia</span>
+  </div>
+  <h2>Veilig inloggen.<br><em>Privé werken.</em></h2>
+  <p>Uw sessie is beschermd via Trusted Execution Environment technologie. Niemand kan uw gesprekken inzien — ook Artsia niet.</p>
+  <div class="tee-box">
+    <div class="tee-box-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+    <div class="tee-box-text">
+      <strong>TEE-beveiliging actief</strong>
+      Na inloggen worden al uw vragen versleuteld verwerkt in een beveiligde enclave. GDPR &amp; AVG-compliant.
+    </div>
+  </div>
+</div>
+
+<div class="right">
+  <div class="form-card">
+    <div class="form-title">Welkom terug</div>
+    <p class="form-sub">Nog geen account? <a href="#" onclick="switchTab('register')">Registreer gratis</a></p>
+    <div class="tabs">
+      <button class="tab active" id="tab-login" onclick="switchTab('login')">Inloggen</button>
+      <button class="tab" id="tab-register" onclick="switchTab('register')">Registreren</button>
+    </div>
+
+    <div class="login-panel" id="loginPanel">
+      <div class="form-group">
+        <label class="form-label">E-mailadres</label>
+        <input class="form-input" type="email" placeholder="uw@praktijk.nl">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Wachtwoord</label>
+        <input class="form-input" type="password" placeholder="••••••••">
+      </div>
+      <div class="form-extra">
+        <label class="check-label"><input type="checkbox" checked> Onthoud mij</label>
+        <a href="#">Wachtwoord vergeten?</a>
+      </div>
+      <button class="btn-submit" onclick="window.location.href='chat.html'">Inloggen</button>
+      <div class="divider">of</div>
+      <button class="btn-chutes">
+        <div class="btn-chutes-dot"><svg viewBox="0 0 30 36" fill="none"><path d="M3 5L15 2L27 5L27 20Q27 31 15 35Q3 31 3 20Z" fill="white"/><rect x="11.5" y="12.5" width="7" height="13" rx="2" fill="#1c6b4a"/><rect x="8.5" y="15.5" width="13" height="7" rx="2" fill="#1c6b4a"/></svg></div>
+        Inloggen met Chutes
+      </button>
+    </div>
+
+    <div class="register-panel" id="registerPanel">
+      <div class="form-group">
+        <label class="form-label">Naam</label>
+        <input class="form-input" type="text" placeholder="Dr. J. de Vries">
+      </div>
+      <div class="form-group">
+        <label class="form-label">E-mailadres</label>
+        <input class="form-input" type="email" placeholder="uw@praktijk.nl">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Wachtwoord</label>
+        <input class="form-input" type="password" placeholder="Minimaal 8 tekens">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Functie</label>
+        <select class="form-input">
+          <option>Huisarts</option>
+          <option>Specialist</option>
+          <option>POH</option>
+          <option>Verpleegkundig specialist</option>
+          <option>Anders</option>
+        </select>
+      </div>
+      <div class="form-extra" style="margin-top:0.25rem">
+        <label class="check-label"><input type="checkbox"> Ik ga akkoord met de <a href="privacy.html" style="color:var(--signal)">privacyverklaring</a></label>
+      </div>
+      <button class="btn-submit" style="margin-top:1.25rem" onclick="window.location.href='chat.html'">Account aanmaken</button>
+      <div class="divider">of</div>
+      <button class="btn-chutes">
+        <div class="btn-chutes-dot"><svg viewBox="0 0 30 36" fill="none"><path d="M3 5L15 2L27 5L27 20Q27 31 15 35Q3 31 3 20Z" fill="white"/><rect x="11.5" y="12.5" width="7" height="13" rx="2" fill="#1c6b4a"/><rect x="8.5" y="15.5" width="13" height="7" rx="2" fill="#1c6b4a"/></svg></div>
+        Registreren met Chutes
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+function switchTab(tab) {
+  document.getElementById('loginPanel').classList.toggle('hide', tab !== 'login');
+  document.getElementById('registerPanel').classList.toggle('show', tab === 'register');
+  document.getElementById('tab-login').classList.toggle('active', tab === 'login');
+  document.getElementById('tab-register').classList.toggle('active', tab === 'register');
+  const title = document.querySelector('.form-title');
+  const sub = document.querySelector('.form-sub');
+  if (tab === 'register') {
+    title.textContent = 'Account aanmaken';
+    sub.innerHTML = 'Heeft u al een account? <a href="#" onclick="switchTab(\'login\')">Inloggen</a>';
+  } else {
+    title.textContent = 'Welkom terug';
+    sub.innerHTML = 'Nog geen account? <a href="#" onclick="switchTab(\'register\')">Registreer gratis</a>';
+  }
+}
+</script>
+</body>
+</html>
